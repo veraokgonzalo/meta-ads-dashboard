@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "google-ads-mcp": {
+      "command": "D:/proyectos/google-ads-mcp/.venv/Scripts/python.exe",
+      "args": ["D:/proyectos/meta_dashboard_claude/run_google_ads_mcp.py"]
+    }
+  }
+}

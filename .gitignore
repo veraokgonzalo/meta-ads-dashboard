@@ -12,3 +12,6 @@ Thumbs.db
 # Claude: se versionan solo las skills; el resto (settings locales, launch) queda fuera
 .claude/*
 !.claude/skills/
+
+# Google OAuth: secretos del cliente, nunca subir al repo
+client_secret_*.json
