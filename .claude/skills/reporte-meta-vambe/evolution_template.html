@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Evolución mensual Meta Ads + Vambe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { margin: 0; }
+    @media print { body { background: #fff; } .wrap { margin: 0 auto; } #tip { display:none; } }
+    :root {
+      --black:#171717; --white:#ffffff;
+      --g100:#fafafa; --g200:#f5f5f5; --g300:#e5e5e5;
+      --g400:#a3a3a3; --g500:#737373; --g600:#525252;
+      --blue:#0a72ef; --red:#ff5b4f; --green:#16a34a;
+      --s-card:0px 0px 0px 1px rgba(0,0,0,0.08),0px 2px 4px rgba(0,0,0,0.04),inset 0px 0px 0px 1px #fafafa;
+    }
+    html { color-scheme: light; }
+    body { font-family:'Geist',system-ui,sans-serif; font-feature-settings:"liga" 1; background:var(--g100); color:var(--black); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 24px 64px; }
+
+    .head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 0 24px; }
+    .head-l .eyebrow { font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--g400); margin-bottom:4px; }
+    .head-l h1 { font-size:28px; font-weight:700; letter-spacing:-1.4px; text-wrap:balance; }
+    .head-l .period { font-size:13px; color:var(--g500); margin-top:2px; font-variant-numeric:tabular-nums; }
+    .head-logo { height:48px; width:auto; border-radius:8px; flex-shrink:0; }
+
+    .card { background:var(--white); box-shadow:var(--s-card); border-radius:14px; padding:20px 22px; }
+    section { margin-bottom:18px; }
+    .sec-title { font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--g500); margin-bottom:12px; }
+    .concl p { font-size:14px; line-height:1.65; color:var(--g600); text-wrap:pretty; }
+
+    .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .chart-card { background:var(--white); box-shadow:var(--s-card); border-radius:14px; padding:18px 20px; }
+    .chart-card h3 { font-size:13px; font-weight:600; margin-bottom:12px; }
+    .chart-card svg { width:100%; height:auto; display:block; overflow:visible; }
+    .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:11px; color:var(--g500); margin:-4px 0 8px; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    .ax { font-size:11px; fill:var(--g500); font-variant-numeric:tabular-nums; }
+    .ax-sub { font-size:10px; fill:var(--g400); }
+    .val { font-size:11px; fill:var(--g600); font-weight:600; font-variant-numeric:tabular-nums; }
+    .hit { fill:transparent; cursor:default; }
+    .hit:hover { fill:rgba(0,0,0,0.035); }
+
+    #tip { position:fixed; pointer-events:none; background:var(--white); box-shadow:0 0 0 1px rgba(0,0,0,0.08),0 6px 16px rgba(0,0,0,0.10); border-radius:10px; padding:10px 12px; font-size:12px; line-height:1.55; color:var(--g600); display:none; z-index:10; min-width:170px; font-variant-numeric:tabular-nums; }
+    #tip b { color:var(--black); display:block; margin-bottom:2px; }
+    #tip .r { display:flex; justify-content:space-between; gap:14px; align-items:center; }
+    #tip .r span:first-child { display:inline-flex; align-items:center; gap:6px; }
+
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    thead th { font-size:11px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--g400); text-align:right; padding:8px 8px; border-bottom:1px solid var(--g300); vertical-align:bottom; white-space:nowrap; }
+    thead th:first-child { text-align:left; }
+    thead th small { display:block; font-weight:500; text-transform:none; letter-spacing:0; }
+    tbody td { font-size:13px; padding:9px 8px; white-space:nowrap; border-bottom:1px solid var(--g200); text-align:right; }
+    tbody td:first-child { text-align:left; color:var(--g600); }
+    .kpi-l { display:flex; align-items:center; gap:8px; }
+    .kpi-l .src { font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--g400); margin-left:auto; padding-left:12px; }
+    tbody tr.grp td { border-top:1px solid var(--g300); }
+    tbody tr:last-child td { border-bottom:none; }
+    td.partial, th.partial { background:var(--g100); }
+    .best { color:var(--green); font-weight:600; }
+    .muted { color:var(--g400); }
+
+    .ref { margin-top:20px; padding-top:14px; border-top:1px solid var(--g300); }
+    .ref h4 { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--g500); margin-bottom:6px; }
+    .ref dl { font-size:12px; line-height:1.3; color:var(--g500); }
+    .ref dt { font-weight:600; color:var(--g600); display:inline; }
+    .ref dd { display:inline; margin:0; }
+    .ref .row { margin-bottom:1px; }
+    .credit { margin-top:20px; font-size:11px; color:var(--g400); text-align:center; }
+
+    /* Pestañas (solo si hay analisis). En impresion se muestran todas las secciones seguidas. */
+    .tabs { display:flex; gap:4px; margin:-8px 0 20px; border-bottom:1px solid var(--g300); }
+    .tab { font:inherit; font-size:13px; font-weight:500; color:var(--g500); background:none; border:none; padding:10px 14px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+    .tab:hover { color:var(--black); }
+    .tab[aria-selected="true"] { color:var(--black); font-weight:600; border-bottom-color:var(--black); }
+    .panel[hidden] { display:none; }
+    /* Al imprimir: sin pestañas, la evolucion completa y debajo solo las secciones del analisis
+       marcadas con class="print-keep", bajo su titulo. */
+    .print-title { display:none; }
+    @media print {
+      .tabs { display:none; }
+      .panel[hidden] { display:block; }
+      #panel-analisis > section:not(.print-keep) { display:none; }
+      .print-title { display:block; font-size:20px; font-weight:700; letter-spacing:-0.6px; margin:28px 0 14px; padding-top:20px; border-top:1px solid var(--g300); }
+    }
+
+    /* Analisis: barras dentro de celdas de tabla */
+    .an p { font-size:14px; line-height:1.65; color:var(--g600); text-wrap:pretty; }
+    .an p + p { margin-top:10px; }
+    .an ul { font-size:14px; line-height:1.65; color:var(--g600); padding-left:20px; }
+    .an li + li { margin-top:6px; }
+    .an strong { color:var(--black); }
+    .an table th:first-child, .an table td:first-child { text-align:left; }
+    .an tbody td:first-child { color:var(--black); font-weight:500; }
+    .an td small { display:block; color:var(--g400); font-weight:400; font-size:11px; white-space:normal; }
+    .an tr.hl td { background:#edf8f1; }
+    .bar-in { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+    .bar-in i { display:block; height:8px; border-radius:4px; background:var(--g400); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .stat { background:var(--white); box-shadow:var(--s-card); border-radius:14px; padding:18px 20px; }
+    .stat .k-label { font-size:12px; font-weight:500; color:var(--g500); margin-bottom:8px; }
+    .stat .k-val { font-size:26px; font-weight:700; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+    .stat .k-sub { font-size:12px; color:var(--g400); margin-top:4px; font-variant-numeric:tabular-nums; }
+
+    @media (max-width:720px) {
+      .stats { grid-template-columns:1fr; }
+      .charts { grid-template-columns:1fr; }
+      .head { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="head-l">
+        <div class="eyebrow">Evolución mensual · Meta Ads + Vambe</div>
+        <h1 id="acct-name"></h1>
+        <div class="period" id="period"></div>
+      </div>
+      <img class="head-logo" id="logo" alt="Logo agencia" />
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist" hidden></nav>
+
+    <div class="panel" id="panel-evolucion">
+    <section class="card concl">
+      <div class="sec-title">Resumen</div>
+      <p id="conclusions"></p>
+    </section>
+
+    <section>
+      <div class="sec-title">Evolución por mes</div>
+      <div class="charts">
+        <div class="chart-card"><h3>Mensajes</h3><div id="ch-msg"></div></div>
+        <div class="chart-card"><h3>Agendas y asistencias</h3><div id="ch-book"></div></div>
+        <div class="chart-card"><h3>Costo por agenda y por asistencia</h3><div id="ch-cost"></div></div>
+        <div class="chart-card"><h3>Estado de los agendados</h3><div id="ch-status"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">KPI por mes</div>
+      <div class="table-scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <footer class="ref">
+      <h4>Referencia</h4>
+      <dl id="glossary"></dl>
+    </footer>
+    </div>
+
+    <div class="panel an" id="panel-analisis" hidden></div>
+    <div class="credit" id="credit"></div>
+  </div>
+  <div id="tip"></div>
+
+  <script>
+    const DATA = /*__DATA__*/{};
+    const M = DATA.months;
+
+    const fmtN = (n, dec=0) => (n==null?'—':Number(n).toLocaleString('es-AR',{minimumFractionDigits:dec,maximumFractionDigits:dec}));
+    const fmtCur0 = (n) => n==null ? '—' : '$ ' + Math.round(Number(n)||0).toLocaleString('es-AR');
+    const fmtCompactNum = (n) => { n=Number(n)||0; const a=Math.abs(n);
+      if (a>=1e6) return (n/1e6).toLocaleString('es-AR',{maximumFractionDigits:1})+'M';
+      if (a>=1e3) return (n/1e3).toLocaleString('es-AR',{maximumFractionDigits:1})+'k';
+      return n.toLocaleString('es-AR',{maximumFractionDigits:0}); };
+    const fmtCompactCur = (n) => n==null ? '—' : '$' + fmtCompactNum(n);
+    const fmtPct = (r) => r==null ? '—' : Math.round(r*100) + '%';
+    const esc = (s) => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const C = { black:'#171717', blue:'#0a72ef', green:'#16a34a', red:'#ff5b4f', g600:'#525252', g400:'#a3a3a3', g300:'#e5e5e5', g200:'#f5f5f5' };
+
+    document.title = `${DATA.account_name} · Evolución mensual Meta Ads + Vambe`;
+    document.getElementById('acct-name').textContent = DATA.account_name;
+    document.getElementById('period').textContent = DATA.period_label;
+    const logo = document.getElementById('logo');
+    if (DATA.logo) logo.src = DATA.logo; else logo.style.display = 'none';
+    document.getElementById('conclusions').innerHTML = DATA.conclusions;
+    document.getElementById('credit').textContent =
+      `Generado el ${new Date().toLocaleDateString('es-AR')} · Meta Ads + Vambe (datos de Vambe al ${DATA.vambe_extracted_at})`;
+
+    // ---- Tooltip compartido: cada grafico pasa una funcion mes -> filas [color, etiqueta, valor]
+    const tip = document.getElementById('tip');
+    function showTip(e, m, rows) {
+      tip.innerHTML = `<b>${esc(m.label)}${m.partial ? ' · parcial' : ''}</b>` + rows.map(([col, l, v]) =>
+        `<div class="r"><span>${col ? `<i class="dot" style="background:${col}"></i>` : ''}${esc(l)}</span><span>${v}</span></div>`).join('');
+      tip.style.display = 'block';
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = e.clientX + 14, y = e.clientY - h - 10;
+      if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+      if (y < 8) y = e.clientY + 16;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    }
+    const hideTip = () => { tip.style.display = 'none'; };
+
+    // ---- Geometria comun
+    const W = 440, H = 220, PAD = { l: 44, r: 10, t: 16, b: 34 };
+    const iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
+    const band = iw / M.length;
+    const xc = (i) => PAD.l + band * (i + 0.5);
+    // Maximo del eje = 4 marcas "redondas" (1, 2, 2.5, 5 x 10^n) que cubren el valor
+    function niceMax(v) {
+      if (!v) return 1;
+      const raw = v / 4, p = 10 ** Math.floor(Math.log10(raw));
+      const step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+      return step * 4;
+    }
+    function frame(max, fmt) {
+      let g = '';
+      for (let k = 0; k <= 4; k++) {
+        const v = max * k / 4, y = PAD.t + ih - ih * k / 4;
+        g += `<line x1="${PAD.l}" x2="${W - PAD.r}" y1="${y}" y2="${y}" stroke="${k ? C.g200 : C.g300}" />`;
+        g += `<text class="ax" x="${PAD.l - 8}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`;
+      }
+      M.forEach((m, i) => {
+        g += `<text class="ax" x="${xc(i)}" y="${H - PAD.b + 16}" text-anchor="middle">${esc(m.label.replace(/ \d{4}$/, ''))}</text>`;
+        if (m.partial) g += `<text class="ax-sub" x="${xc(i)}" y="${H - PAD.b + 29}" text-anchor="middle">parcial</text>`;
+      });
+      return g;
+    }
+    const yOf = (v, max) => PAD.t + ih - ih * v / max;
+    // Barra con extremo superior redondeado (4px) y base recta en el eje
+    function bar(x, w, v, max, col, op) {
+      const y = yOf(v, max), h = PAD.t + ih - y, r = Math.min(4, w / 2, h);
+      if (h <= 0) return '';
+      return `<path d="M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z" fill="${col}" fill-opacity="${op}" />`;
+    }
+    const PARTIAL_OP = 0.45;
+    function hits(id) {
+      return M.map((m, i) => `<rect class="hit" data-chart="${id}" data-i="${i}" x="${PAD.l + band * i}" y="${PAD.t}" width="${band}" height="${ih}" />`).join('');
+    }
+    const TIPS = {};
+    function mount(id, svg, legend, rowsFor) {
+      TIPS[id] = rowsFor;
+      document.getElementById(id).innerHTML =
+        (legend ? `<div class="legend">${legend.map(([c, l]) => `<span><i class="dot" style="background:${c}"></i>${esc(l)}</span>`).join('')}</div>` : '') +
+        `<svg viewBox="0 0 ${W} ${H}" role="img">${svg}${hits(id)}</svg>`;
+    }
+    document.addEventListener('mousemove', e => {
+      const t = e.target.closest && e.target.closest('rect.hit');
+      if (!t) return hideTip();
+      const m = M[+t.dataset.i];
+      showTip(e, m, TIPS[t.dataset.chart](m));
+    });
+
+    // 1) Mensajes (una serie)
+    {
+      const max = niceMax(Math.max(...M.map(m => m.messages)));
+      const bw = Math.min(34, band * 0.5);
+      let g = frame(max, fmtCompactNum);
+      M.forEach((m, i) => {
+        g += bar(xc(i) - bw / 2, bw, m.messages, max, C.black, m.partial ? PARTIAL_OP : 1);
+        g += `<text class="val" x="${xc(i)}" y="${yOf(m.messages, max) - 6}" text-anchor="middle">${fmtN(m.messages)}</text>`;
+      });
+      mount('ch-msg', g, null, m => [[C.black, 'Mensajes', fmtN(m.messages)], [C.g600, 'Llegaron a Vambe', fmtN(m.arrived)], [null, 'Inversión', fmtCompactCur(m.spend)]]);
+    }
+
+    // 2) Agendas y asistencias (barras agrupadas, 2px de separacion)
+    {
+      const max = niceMax(Math.max(...M.map(m => m.booked)));
+      const bw = Math.min(20, band * 0.3), gap = 2;
+      let g = frame(max, fmtCompactNum);
+      M.forEach((m, i) => {
+        const op = m.partial ? PARTIAL_OP : 1;
+        const xb = xc(i) - bw / 2 - gap / 2, xa = xc(i) + bw / 2 + gap / 2;
+        g += bar(xb - bw / 2, bw, m.booked, max, C.blue, op);
+        g += bar(xa - bw / 2, bw, m.attended, max, C.green, op);
+        g += `<text class="val" x="${xb}" y="${yOf(m.booked, max) - 5}" text-anchor="middle">${fmtN(m.booked)}</text>`;
+        g += `<text class="val" x="${xa}" y="${yOf(m.attended, max) - 5}" text-anchor="middle">${fmtN(m.attended)}</text>`;
+      });
+      mount('ch-book', g, [[C.blue, 'Agendas'], [C.green, 'Asistencias']], m => [
+        [C.blue, 'Agendas', `${fmtN(m.booked)} · ${fmtPct(m.booked_rate)} de los que llegaron`],
+        [C.green, 'Asistencias', `${fmtN(m.attended)} · ${fmtPct(m.show_rate)} de los agendados`]]);
+    }
+
+    // 3) Costos (dos lineas, mismo eje en $). El tramo hacia el mes parcial va punteado.
+    {
+      const series = [['cost_booked', 'Costo por agenda', C.blue], ['cost_attended', 'Costo por asistencia', C.green]];
+      const max = niceMax(Math.max(...M.flatMap(m => series.map(([k]) => m[k] || 0))));
+      let g = frame(max, fmtCompactCur);
+      series.forEach(([k, l, col]) => {
+        const pts = M.map((m, i) => m[k] == null ? null : [xc(i), yOf(m[k], max), m.partial]);
+        for (let i = 1; i < pts.length; i++) {
+          if (!pts[i] || !pts[i - 1]) continue;
+          g += `<line x1="${pts[i-1][0]}" y1="${pts[i-1][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="${col}" stroke-width="2" stroke-linecap="round"${pts[i][2] ? ' stroke-dasharray="4 4"' : ''} />`;
+        }
+        pts.forEach((p, i) => { if (p) g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${p[2] ? '#fff' : col}" stroke="${p[2] ? col : '#fff'}" stroke-width="2" />`; });
+        // Etiqueta en cada punto, fuera de la linea: picos arriba, valles abajo; en tramos que
+        // solo suben o bajan, la serie mas alta (por asistencia) arriba y la otra abajo.
+        pts.forEach((p, i) => {
+          if (!p) return;
+          const v = M[i][k], prev = M[i - 1]?.[k], next = M[i + 1]?.[k];
+          const peak = (prev == null || v > prev) && (next == null || v > next);
+          const valley = (prev == null || v < prev) && (next == null || v < next);
+          const above = peak || (!valley && k === 'cost_attended');
+          g += `<text class="val" x="${p[0]}" y="${above ? p[1] - 10 : p[1] + 18}" text-anchor="middle">${fmtCompactCur(v)}</text>`;
+        });
+      });
+      mount('ch-cost', g, series.map(([, l, c]) => [c, l]), m => series.map(([k, l, c]) => [c, l, fmtCompactCur(m[k])]));
+    }
+
+    // 4) Estado de los agendados (100% apilado). Verde y rojo nunca quedan contiguos.
+    {
+      const parts = [['attended', 'Asistieron', C.green], ['no_show', 'No se presentaron', C.g600],
+                     ['pending', 'Pendientes', C.g400], ['cancelled', 'Cancelaron', C.red]];
+      const bw = Math.min(34, band * 0.5);
+      let g = frame(1, v => Math.round(v * 100) + '%');
+      M.forEach((m, i) => {
+        let acc = 0; const op = m.partial ? PARTIAL_OP : 1;
+        parts.forEach(([k, , col]) => {
+          if (!m.booked || !m[k]) return;
+          const f = m[k] / m.booked, y0 = yOf(acc + f, 1), y1 = yOf(acc, 1);
+          g += `<rect x="${xc(i) - bw / 2}" y="${y0 + 1}" width="${bw}" height="${Math.max(0, y1 - y0 - 2)}" fill="${col}" fill-opacity="${op}" rx="2" />`;
+          // Cantidad dentro del segmento si entra; texto oscuro sobre gris claro o mes parcial
+          if (y1 - y0 >= 14) {
+            const ink = (col === C.g400 || m.partial) ? C.black : '#fff';
+            g += `<text class="val" x="${xc(i)}" y="${(y0 + y1) / 2 + 4}" text-anchor="middle" style="fill:${ink}">${fmtN(m[k])}</text>`;
+          }
+          acc += f;
+        });
+      });
+      mount('ch-status', g, parts.map(([, l, c]) => [c, l]),
+        m => parts.map(([k, l, c]) => [c, l, `${fmtN(m[k])} · ${fmtPct(m.booked ? m[k] / m.booked : null)}`]));
+    }
+
+    // ---- Tabla: un KPI por fila, un mes por columna. En costos se marca en verde el mejor mes completo.
+    const ROWS = [
+      ['Inversión', 'Meta', m => fmtCompactCur(m.spend)],
+      ['Mensajes', 'Meta', m => fmtN(m.messages), C.black],
+      ['Llegaron a Vambe', 'Vambe', m => fmtN(m.arrived), C.g600, true],
+      ['Agendados', 'Vambe', m => fmtN(m.booked), C.blue],
+      ['Asistencias', 'Vambe', m => `${fmtN(m.attended)} <span class="muted">(${fmtPct(m.show_rate)})</span>`, C.green],
+      ['Pendientes', 'Vambe', m => fmtN(m.pending), C.g400],
+      ['Cancelados', 'Vambe', m => fmtN(m.cancelled), C.red],
+      ['No se presentaron', 'Vambe', m => fmtN(m.no_show), C.g600],
+      ['Tasa de agenda', '', m => fmtPct(m.booked_rate), null, true],
+      ['Costo por agenda', '', 'cost_booked'],
+      ['Costo por asistencia', '', 'cost_attended'],
+    ];
+    const bestOf = (k) => { const v = M.filter(m => !m.partial && m[k] != null).map(m => m[k]); return v.length ? Math.min(...v) : null; };
+    const pc = (m) => m.partial ? ' class="partial"' : '';
+    document.querySelector('#tbl thead').innerHTML = `<tr><th>KPI</th>${M.map(m =>
+      `<th${pc(m)}>${esc(m.label)}${m.partial ? '<small>parcial</small>' : ''}</th>`).join('')}</tr>`;
+    document.querySelector('#tbl tbody').innerHTML = ROWS.map(([l, src, f, col, grp]) => {
+      let cells;
+      if (typeof f === 'string') {
+        const best = bestOf(f);
+        cells = M.map(m => `<td${m.partial ? ' class="partial"' : (m[f] === best ? ' class="best"' : '')}>${fmtCompactCur(m[f])}</td>`).join('');
+      } else {
+        cells = M.map(m => `<td${pc(m)}>${f(m)}</td>`).join('');
+      }
+      return `<tr${grp ? ' class="grp"' : ''}><td><span class="kpi-l">${col ? `<i class="dot" style="background:${col}"></i>` : ''}${esc(l)}${src ? `<span class="src">${src}</span>` : ''}</span></td>${cells}</tr>`;
+    }).join('');
+
+    const glossary = [
+      ['Mes','Cada mes se mide igual que en el reporte mensual: personas que escribieron desde un anuncio ese mes, atribuidas a su primer anuncio del mes.'],
+      ['Agendados','Personas que llegaron desde un anuncio en el mes y luego agendaron una hora, aunque la hora sea posterior al mes.'],
+      ['Estados','Cada persona agendada cae en un solo estado por su mejor resultado: asistió > no se presentó > pendiente > canceló.'],
+      ['Pendientes','Horas aún agendadas o confirmadas en el sistema de reservas. En meses antiguos suelen ser horas pasadas que faltó actualizar.'],
+      ['Tasa de agenda','Agendados dividido por personas que llegaron a Vambe.'],
+      ['Costo por agenda / por asistencia','Inversión del mes dividida por agendados / por asistencias. En verde, el mejor mes completo.'],
+      ['Mes parcial','El mes en curso se muestra en tono claro: sus agendas y asistencias todavía van a subir.'],
+    ];
+    document.getElementById('glossary').innerHTML = glossary.map(([t,d]) =>
+      `<div class="row"><dt>${esc(t)}:</dt> <dd>${esc(d)}</dd></div>`).join('');
+
+    // ---- Pestaña de analisis (opcional). El hash #analisis abre directo esa pestaña.
+    if (DATA.analysis) {
+      const tabs = document.getElementById('tabs');
+      const panels = { evolucion: document.getElementById('panel-evolucion'), analisis: document.getElementById('panel-analisis') };
+      panels.analisis.innerHTML = `<h2 class="print-title">${esc(DATA.analysis.title)}</h2>` + DATA.analysis.html;
+      tabs.hidden = false;
+      tabs.innerHTML = [['evolucion', 'Evolución mensual'], ['analisis', DATA.analysis.title]].map(([k, l]) =>
+        `<button class="tab" role="tab" data-tab="${k}">${esc(l)}</button>`).join('');
+      const select = (k) => {
+        Object.entries(panels).forEach(([pk, p]) => { p.hidden = pk !== k; });
+        tabs.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === k));
+      };
+      tabs.addEventListener('click', e => {
+        const b = e.target.closest('.tab'); if (!b) return;
+        select(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); hideTip();
+      });
+      select(location.hash === '#analisis' ? 'analisis' : 'evolucion');
+    }
+  </script>
+</body>
+</html>

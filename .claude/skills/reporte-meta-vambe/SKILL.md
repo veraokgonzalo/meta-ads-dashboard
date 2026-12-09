@@ -76,6 +76,25 @@ automatico). Para PDF usar el mismo conversor del otro reporte:
 `python .claude/skills/reporte-cuenta/html_to_pdf.py <input.html> [output.pdf]`
 (en el PDF la tabla queda en el orden inicial, por inversion).
 
+## Evolucion mensual (opcional)
+Una pagina con un KPI por fila y un mes por columna, mas graficos de mensajes, agendas/asistencias,
+costos y estado de los agendados. El ultimo mes puede ser parcial (se muestra en tono claro).
+
+1. Correr `vambe_query.sql` una vez por mes (mismas fechas que el reporte mensual) y guardar los
+   totales en `data/vambe_<cuenta>_mensual_<YYYY-MM>_<YYYY-MM>.json`:
+   `{"account_id", "extracted_at", "months": [{"since", "until", "arrived", "booked", "attended",
+   "no_show", "pending", "cancelled"}, …]}`.
+2. `python .claude/skills/reporte-meta-vambe/generate_monthly_evolution.py --account <id> --vambe <json>`
+   (Meta se trae en vivo mes a mes). Sale en `reports/<YYYY-MM del ultimo mes>/html/`.
+   Opcional: `--analysis <fragmento.html> --analysis-title "Qué pasó en agosto"` agrega una
+   segunda pestaña con ese HTML (puede usar las clases `card`, `sec-title`, `stats`/`stat`,
+   `bar-in`, `hl`, `best`). Se abre directo con `#analisis` en la URL. Ej.:
+   `data/analisis_carolina_varela_agosto_2026.html`.
+
+Carolina Varela: empezar en julio 2026. Vambe registra anuncios desde el 7-may y el sistema de
+reservas recien se lleno en julio (junio: 68 horas creadas vs ~200/mes despues), asi que mayo y
+junio no son comparables.
+
 ## Componentes del informe
 Encabezado · Resumen · 6 KPIs (Inversion, Mensajes, Agendados, Asistencias, Costo por agenda,
 Costo por asistencia; cada uno marca si viene de Meta o Vambe) · Evolucion semanal (barras de
@@ -110,3 +129,4 @@ Detalle por campana · Detalle por anuncio · Referencia.
   helpers de `../reporte-cuenta/generate_report.py` (API, miniaturas, nombres de anuncios).
 - `report_template.html` — plantilla; se auto-renderiza desde `DATA`.
 - `vambe_query.sql` — consulta de export de Vambe.
+- `generate_monthly_evolution.py` + `evolution_template.html` — evolucion mensual.

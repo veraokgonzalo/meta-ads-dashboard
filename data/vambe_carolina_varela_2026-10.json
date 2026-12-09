@@ -3,7 +3,7 @@
  "since": "2026-10-01",
  "until": "2026-10-31",
  "timezone": "America/Santiago",
- "extracted_at": "2026-11-03",
+ "extracted_at": "2026-11-26",
  "query": ".claude/skills/reporte-meta-vambe/vambe_query.sql",
  "rows": [
   {
@@ -73,8 +73,8 @@
    "booked": 3,
    "attended": 2,
    "no_show": 0,
-   "pending": 0,
-   "cancelled": 1
+   "pending": 1,
+   "cancelled": 0
   },
   {
    "week_idx": 0,
@@ -111,9 +111,9 @@
    "ad_id": "120249802291540327",
    "arrived": 26,
    "booked": 8,
-   "attended": 5,
+   "attended": 6,
    "no_show": 0,
-   "pending": 1,
+   "pending": 0,
    "cancelled": 2
   },
   {
@@ -170,10 +170,10 @@
    "week_idx": 1,
    "ad_id": "120248710500600327",
    "arrived": 8,
-   "booked": 2,
+   "booked": 3,
    "attended": 0,
    "no_show": 2,
-   "pending": 0,
+   "pending": 1,
    "cancelled": 0
   },
   {
@@ -511,10 +511,10 @@
    "ad_id": "120248250804760327",
    "arrived": 16,
    "booked": 3,
-   "attended": 0,
-   "no_show": 1,
-   "pending": 2,
-   "cancelled": 0
+   "attended": 1,
+   "no_show": 0,
+   "pending": 0,
+   "cancelled": 2
   },
   {
    "week_idx": 4,
@@ -523,8 +523,8 @@
    "booked": 2,
    "attended": 0,
    "no_show": 0,
-   "pending": 2,
-   "cancelled": 0
+   "pending": 1,
+   "cancelled": 1
   },
   {
    "week_idx": 4,
@@ -573,8 +573,8 @@
    "booked": 1,
    "attended": 0,
    "no_show": 0,
-   "pending": 1,
-   "cancelled": 0
+   "pending": 0,
+   "cancelled": 1
   },
   {
    "week_idx": 4,
@@ -583,8 +583,8 @@
    "booked": 5,
    "attended": 1,
    "no_show": 0,
-   "pending": 3,
-   "cancelled": 1
+   "pending": 2,
+   "cancelled": 2
   }
  ]
 }

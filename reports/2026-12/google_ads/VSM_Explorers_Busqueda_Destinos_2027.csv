@@ -1,0 +1,106 @@
+﻿Campaign,Campaign Type,Networks,Budget,Budget type,Bid Strategy Type,Languages,Campaign Status,Location,Radius,Unit,Ad Group,Ad Group Status,Keyword,Criterion Type,Ad type,Final URL,Path 1,Path 2,Headline 1,Headline 2,Headline 3,Headline 4,Headline 5,Headline 6,Headline 7,Headline 8,Headline 9,Headline 10,Headline 11,Headline 12,Headline 13,Headline 14,Headline 15,Description 1,Description 2,Description 3,Description 4,Status
+VSM_BUSQUEDA_DESTINOS_2027,Search,Google search,16000,Daily,Maximize clicks,es,Paused,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,"Buenos Aires, Argentina",40,km,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,"Cordoba Province, Argentina",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,"Santa Fe Province, Argentina",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,gratis,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,trabajo,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,empleo,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,voluntariado,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,pasajes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,pasaje,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,vuelos,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,vuelo,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,solo vuelo,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,hotel,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,hostel,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,mochilero,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,barato,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,low cost,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,clima,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,mapa,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,documental,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,pelicula,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,wikipedia,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,que es,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,idioma,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,requisitos,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,visa,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,vacuna,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,moneda,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,terremoto,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,,,noticias,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a nepal,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a nepal,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a butan,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a butan,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a bután,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a bután,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje nepal y butan,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje nepal y butan,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,tour nepal y butan,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,tour nepal y butan,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje grupal a nepal,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje grupal a nepal,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje grupal nepal butan,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje grupal nepal butan,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viajes a nepal desde argentina,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viajes a nepal desde argentina,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,paquete nepal butan,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,paquete nepal butan,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a nepal 2027,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a nepal 2027,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a butan 2027,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,viaje a butan 2027,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,nido del tigre butan,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,nido del tigre butan,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_BUTAN,,,,Responsive search ad,https://vsmexplorers.com.ar/destino/nepal-y-butan,nepal-butan,2027,Viaje Grupal a Nepal y Bután,Nepal y Bután 2027,Salida 7 de Marzo de 2027,18 Días con Vuelos Incluidos,Desde USD 8.400 por Persona,Grupo Reducido de 15 Viajeros,Nido del Tigre y Everest,Festival Paro Tshechu,Con Francisco Taiana,Pensión Completa Incluida,Cupos Disponibles,No Somos una Agencia Común,Viajes Grupales de Autor,Consultá por WhatsApp,VSM Explorers,"Katmandú, Pokhara, Punakha y Paro en 18 días con vuelos, hoteles y pensión completa.",Grupo reducido con tour leader. Te acompañamos por WhatsApp en cada etapa del viaje.,"Templos, picos y tambores: festival Paro Tshechu y caminata al Nido del Tigre.",Viajes grupales de autor a destinos que conocemos desde adentro. Consultá hoy.,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a sumatra,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a sumatra,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,tour sumatra,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,tour sumatra,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a indonesia,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a indonesia,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje grupal indonesia,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje grupal indonesia,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje grupal a bali,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje grupal a bali,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje bali y sumatra,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje bali y sumatra,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,paquete indonesia desde argentina,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,paquete indonesia desde argentina,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a indonesia 2027,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a indonesia 2027,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje para ver orangutanes,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje para ver orangutanes,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a indonesia y malasia,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,viaje a indonesia y malasia,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,sumatra misteriosa,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,sumatra misteriosa,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,SUMATRA,,,,Responsive search ad,https://vsmexplorers.com.ar/destino/sumatra-misteriosa,sumatra,2027,Viaje Grupal a Sumatra,Sumatra Misteriosa 2027,"Bali, Sumatra y Singapur",Salida 28 de Febrero de 2027,24 Días con Vuelos Incluidos,Desde USD 8.820 por Persona,Orangutanes en la Selva,Nyepi: el Día del Silencio,Con Fernando Duclos,Indonesia y Malasia en Grupo,Lago Toba y Kuala Lumpur,Cupos Limitados,Viajes Grupales de Autor,Consultá por WhatsApp,VSM Explorers,"Bali, Sumatra, Singapur y Kuala Lumpur en 24 días. Vuelos, hoteles y visitas incluidos.","Trekking para ver orangutanes, Nyepi en Bali y el lago Toba. Grupo de hasta 20 viajeros.","Viajá con Fernando Duclos, de Periodistán. Te acompañamos por WhatsApp en cada etapa.",Viajes grupales de autor a destinos que conocemos desde adentro. Consultá hoy.,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje al tibet,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje al tibet,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje a tibet,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje a tibet,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje nepal y tibet,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje nepal y tibet,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,tour nepal y tibet,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,tour nepal y tibet,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,tour tibet,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,tour tibet,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje a lhasa,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje a lhasa,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje grupal tibet,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje grupal tibet,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje al tibet desde argentina,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje al tibet desde argentina,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje a mustang nepal,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje a mustang nepal,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,alto mustang,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,alto mustang,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje al tibet 2027,Phrase,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,viaje al tibet 2027,Exact,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+VSM_BUSQUEDA_DESTINOS_2027,,,,,,,,,,,NEPAL_TIBET,,,,Responsive search ad,https://vsmexplorers.com.ar/destino/nepal-y-tibet,nepal-tibet,2027,Viaje Grupal a Nepal y Tíbet,Nepal y Tíbet 2027,Salida 13 de Abril de 2027,21 Días con Vuelos Incluidos,Desde USD 10.250 por Persona,"Lhasa, Potala y Alto Mustang",Alto Mustang y Lo Manthang,Grupo Reducido de 16 Viajeros,Con Juan Manuel Alfaro,Dos Maneras de Tocar el Cielo,Permisos del Tíbet Incluidos,Cupos Limitados,Viajes Grupales de Autor,Consultá por WhatsApp,VSM Explorers,"Katmandú, Alto Mustang y Lhasa en 21 días. Vuelos, hoteles y pensión completa incluidos.","Lo Manthang, Muktinath y el Potala. Permisos de área restringida y del Tíbet incluidos.","Viajá con Juan Manuel Alfaro, fundador de VSM. Grupo de hasta 16 viajeros.",Viajes grupales de autor a destinos que conocemos desde adentro. Consultá hoy.,Enabled
