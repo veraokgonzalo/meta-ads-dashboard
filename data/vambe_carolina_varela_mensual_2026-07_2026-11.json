@@ -1,0 +1,58 @@
+{
+ "account_id": "4100755920144855",
+ "timezone": "America/Santiago",
+ "extracted_at": "2026-12-09",
+ "query": ".claude/skills/reporte-meta-vambe/vambe_query.sql (corrida mes a mes)",
+ "months": [
+  {
+   "since": "2026-07-01",
+   "until": "2026-07-31",
+   "arrived": 844,
+   "booked": 106,
+   "attended": 23,
+   "no_show": 10,
+   "pending": 22,
+   "cancelled": 51
+  },
+  {
+   "since": "2026-08-01",
+   "until": "2026-08-31",
+   "arrived": 845,
+   "booked": 135,
+   "attended": 59,
+   "no_show": 18,
+   "pending": 6,
+   "cancelled": 52
+  },
+  {
+   "since": "2026-09-01",
+   "until": "2026-09-30",
+   "arrived": 528,
+   "booked": 69,
+   "attended": 23,
+   "no_show": 6,
+   "pending": 14,
+   "cancelled": 26
+  },
+  {
+   "since": "2026-10-01",
+   "until": "2026-10-31",
+   "arrived": 1011,
+   "booked": 116,
+   "attended": 31,
+   "no_show": 4,
+   "pending": 22,
+   "cancelled": 59
+  },
+  {
+   "since": "2026-11-01",
+   "until": "2026-11-30",
+   "arrived": 1086,
+   "booked": 120,
+   "attended": 39,
+   "no_show": 4,
+   "pending": 30,
+   "cancelled": 47
+  }
+ ]
+}
