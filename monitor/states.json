@@ -44,12 +44,16 @@
     "name": "HYPE",
     "no_spend_alerted": "2026-11-26"
   },
+  "act_918077286720079": {
+    "status": 1,
+    "name": "Tienda De Pastas JM"
+  },
   "act_3314437138860175": {
     "status": 1,
     "name": "CI Textil"
   },
   "act_1068280604861633": {
-    "status": 1,
+    "status": 9,
     "name": "Serpa"
   },
   "act_290990484008212": {
@@ -93,6 +97,10 @@
     "status": 1,
     "name": "Kinesiólogo Fermín Larrañaga"
   },
+  "act_827009133209084": {
+    "status": 1,
+    "name": "Juan Manuel Alfaro | VSM Explorers"
+  },
   "act_4100755920144855": {
     "status": 1,
     "name": "Carolina Varela"
@@ -100,6 +108,10 @@
   "act_880398975047691": {
     "status": 1,
     "name": "Carolina Varela (Read-Only)"
+  },
+  "act_4374469806145969": {
+    "status": 1,
+    "name": "Hmc"
   },
   "act_27173284632304433": {
     "status": 1,
@@ -121,8 +133,16 @@
     "status": 1,
     "name": "ODONTOLOGÍA HOTZ"
   },
+  "act_1076832391663701": {
+    "status": 1,
+    "name": "WhatsApp Ad Account"
+  },
   "act_2272208246678796": {
     "status": 1,
     "name": "royalguardbar - cuenta publicitaria"
+  },
+  "act_1768300557565920": {
+    "status": 1,
+    "name": "centro urologico pampeano"
   }
 }
