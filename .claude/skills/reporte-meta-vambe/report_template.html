@@ -278,7 +278,7 @@
         if (!th) return;
         const key = th.dataset.key;
         if (key === sortKey) sortDir = -sortDir;
-        else { sortKey = key; sortDir = key === 'label' ? 1 : -1; }  // texto A-Z, numeros de mayor a menor
+        else { sortKey = key; sortDir = key === 'label' || key === 'campaign' ? 1 : -1; }  // texto A-Z, campaña de mayor inversion primero, numeros de mayor a menor
         render();
       });
       function render() {
@@ -289,6 +289,8 @@
         }).join('');
         // La fila "sin inversion" queda siempre al final; los vacios (—) van al final en ambos sentidos
         const rows = data.filter(r => !r.pinned).sort((x, y) => {
+          // 'campaign': agrupa por campaña (color = posicion por inversion) y dentro, mayor inversion primero
+          if (sortKey === 'campaign') return (x.color - y.color) * sortDir || y.spend - x.spend;
           const a = x[sortKey], b = y[sortKey];
           if (a == null || b == null) return (a == null) - (b == null);
           return (typeof a === 'string' ? a.localeCompare(b, 'es') : a - b) * sortDir;
@@ -308,7 +310,7 @@
         <td class="camp"${stripe(accent)}>${accent?`<i class="dot" style="background:${accent};margin-right:8px"></i>`:''}${esc(c.label)}</td>
         <td>${fmtN(c.n_ads)}</td>`,
       'Sin campañas con datos en el período.');
-    sortableTable('tbl-ads', [['Anuncio','',null],['Descripción','','label'], ...METRIC_HEADERS], DATA.ads,
+    sortableTable('tbl-ads', [['Anuncio','',null],['Descripción','','campaign'], ...METRIC_HEADERS], DATA.ads,
       (a, accent) => `
         <td${stripe(accent)}>${a.thumb ? `<img class="thumb" src="${a.thumb}" alt="" />` : `<div class="thumb-ph">—</div>`}</td>
         <td class="camp">${esc(a.label)}<small>${esc([a.ad_type, a.campaign_label].filter(Boolean).join(' · '))}</small></td>`,

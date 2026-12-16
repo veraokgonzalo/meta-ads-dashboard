@@ -2,7 +2,7 @@
   "_comment": "Mapeo cuenta -> carpeta 'META ADS' en Google Drive (subir con rclone). 'name' es el token del cliente en el nombre del PDF: 202606_<name>_METAADS.pdf. folder_id null = falta la subcarpeta META ADS (crearla en Drive).",
   "_remote": "metadrive",
   "accounts": {
-    "4100755920144855": {"client": "Carolina Varela",        "folder_id": null, "name": "CAROLINAVARELA", "note": "la sube el usuario; sin carpeta META ADS mapeada"},
+    "4100755920144855": {"client": "Carolina Varela",        "folder_id": "1RTnTvOZrnBb3-EHI_FITyOJ6ksAYkwia", "name": "CAROLINAVARELA", "note": "ademas del mensual van el Meta+Vambe (AAAAMM_CAROLINAVARELA_METAVAMBE.pdf) y la evolucion mensual"},
     "1056862166165944": {"client": "TABOO",                  "folder_id": "1gg2OsAOPNW1ed98hnC4x33K_e1Q_Djdo", "name": "TABOO"},
     "720469197032249":  {"client": "VSM (explorers)",         "folder_id": "1Nkr2zxo9CVR6oj_0F2s_M33h-m3C1rKR", "name": "VSMEXPLORERS"},
     "290990484008212":  {"client": "VSM Tradicional",         "folder_id": "1Nkr2zxo9CVR6oj_0F2s_M33h-m3C1rKR", "name": "VSMTRADICIONAL"},
