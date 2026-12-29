@@ -123,8 +123,14 @@
     .camp-dash { width:10px; height:1px; background:var(--g300); flex-shrink:0; }
     .ent-row { cursor:pointer; user-select:none; }
     .ent-sub { font-size:10.5px; color:var(--g400); margin-top:2px; }
-    .ad-link { color:inherit; text-decoration:underline; text-decoration-color:var(--g400); text-underline-offset:3px; }
+    .ad-link { padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--g400); text-underline-offset:3px; }
     .ad-link:hover { text-decoration-color:currentColor; }
+    #preview { margin:auto; padding:16px; border:0; border-radius:14px; width:min(400px, calc(100vw - 24px)); max-height:calc(100dvh - 24px); background:var(--white); overflow:auto; }
+    #preview::backdrop { background:rgba(0,0,0,0.5); }
+    .preview-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .preview-title { font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+    #preview-body { min-height:120px; font-size:13px; color:var(--g500); text-align:center; }
+    #preview-body iframe { display:block; margin:0 auto; border:0; max-width:100%; }
     .ad-thumb { width:32px; height:32px; border-radius:5px; object-fit:cover; background:var(--g200); box-shadow:var(--s-ring); flex-shrink:0; display:inline-block; }
     .ent-row.open .chevron { transform:rotate(180deg); }
 
@@ -308,6 +314,14 @@
     </div>
   </div>
 </main>
+
+<dialog id="preview" aria-labelledby="preview-title" onclick="if (event.target === this) this.close()" onclose="document.getElementById('preview-body').replaceChildren()">
+  <div class="preview-head">
+    <div class="preview-title" id="preview-title"></div>
+    <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cerrar</button>
+  </div>
+  <div id="preview-body" aria-live="polite"></div>
+</dialog>
 
 <script>
 const API = 'https://graph.facebook.com/v21.0';
@@ -586,7 +600,7 @@ const LEVELS = {
 const childCache = new Map(); // `${level}:${parentId}` → [{ id, name, subtitle, curr, comp, thumb }]
 
 // Fila de campaña / anuncio. Si tiene childLevel, es clickeable y despliega el siguiente nivel.
-function entityRow({ id, name, subtitle, budget, curr, comp, currency, indent, childLevel, parentId = '', thumb, active, preview }) {
+function entityRow({ id, name, subtitle, budget, curr, comp, currency, indent, childLevel, parentId = '', thumb, active }) {
   const cSpend  = toNum(curr?.spend);
   const pSpend  = toNum(comp?.spend);
   const cClicks = toNum(curr?.clicks);
@@ -607,8 +621,8 @@ function entityRow({ id, name, subtitle, budget, curr, comp, currency, indent, c
     : `<span class="ad-thumb"></span>`;
   // Punto de estado solo en anuncios: verde activo, gris no activo
   const dotHtml = active === undefined ? '' : `<span class="dot ${active ? 'green' : 'gray'}" title="${active ? 'Activo' : 'No activo'}"></span>`;
-  // El nombre del anuncio abre su vista previa en Meta; sin enlace queda como texto
-  const nameHtml = preview ? `<a class="ad-link" href="${esc(preview)}" target="_blank" rel="noopener noreferrer" title="Ver vista previa del anuncio">${esc(name)}</a>` : esc(name);
+  // El nombre del anuncio abre su vista previa (thumb === undefined en campañas)
+  const nameHtml = thumb === undefined ? esc(name) : `<button type="button" class="ad-link" title="Ver vista previa del anuncio" onclick="openPreview('${id}', this.textContent)">${esc(name)}</button>`;
   const subHtml = subtitle ? `<div class="ent-sub">${esc(subtitle)}</div>` : '';
   return `<tr ${attrs} data-parent="${parentId}">
       <td><div class="camp-name-cell" style="padding-left:${indent}px"><span class="camp-dash"></span>${dotHtml}${thumbHtml}<div><div style="font-size:12px;font-weight:500;color:var(--black)">${nameHtml}</div>${subHtml}</div>${chevron}</div></td>
@@ -635,18 +649,45 @@ async function fetchChildInsights(parentId, level, since, until) {
   return map;
 }
 
-// Miniatura, estado, vista previa y presupuesto diario del conjunto de cada anuncio. Si falla, se muestran sin esos datos.
+// Miniatura, estado y presupuesto diario del conjunto de cada anuncio. Si falla, se muestran sin esos datos.
 async function fetchAdDetails(adIds) {
   const details = {};
   try {
     for (let i = 0; i < adIds.length; i += 50) {
-      const r = await apiFetch('', { ids: adIds.slice(i, i + 50).join(','), fields: 'effective_status,preview_shareable_link,creative{thumbnail_url},adset{daily_budget}' });
-      for (const [id, ad] of Object.entries(r)) details[id] = { thumb: ad.creative?.thumbnail_url || '', active: ad.effective_status === 'ACTIVE', preview: ad.preview_shareable_link || '', adsetBudget: toNum(ad.adset?.daily_budget) };
+      const r = await apiFetch('', { ids: adIds.slice(i, i + 50).join(','), fields: 'effective_status,creative{thumbnail_url},adset{daily_budget}' });
+      for (const [id, ad] of Object.entries(r)) details[id] = { thumb: ad.creative?.thumbnail_url || '', active: ad.effective_status === 'ACTIVE', adsetBudget: toNum(ad.adset?.daily_budget) };
     }
   } catch (e) {
     console.warn('Miniaturas no disponibles:', e.message);
   }
   return details;
+}
+
+// Vista previa dentro del panel: en el celular, los enlaces de Meta saltan a la app de Facebook y fallan
+async function openPreview(adId, name) {
+  const dlg  = document.getElementById('preview');
+  const body = document.getElementById('preview-body');
+  dlg.dataset.ad = adId;
+  document.getElementById('preview-title').textContent = name;
+  body.textContent = 'Cargando…';
+  if (!dlg.open) dlg.showModal();
+  const load = ad_format => apiFetch(`${adId}/previews`, { ad_format });
+  let content;
+  try {
+    // Hay anuncios que no salen en Instagram: para esos, el feed de Facebook
+    const r = await load('INSTAGRAM_STANDARD').catch(() => load('MOBILE_FEED_STANDARD'));
+    const src = new DOMParser().parseFromString(r.data?.[0]?.body || '', 'text/html').querySelector('iframe');
+    if (!src) throw new Error('Meta no devolvió la vista previa');
+    content = document.createElement('iframe');
+    content.title  = 'Vista previa del anuncio';
+    content.width  = src.width;
+    content.height = src.height;
+    content.src    = src.src;
+  } catch (e) {
+    content = `Error: ${e.message}`;
+  }
+  // Si se cerró o se abrió otro anuncio mientras cargaba, no mostrar este
+  if (dlg.open && dlg.dataset.ad === adId) body.replaceChildren(content);
 }
 
 // Quita del DOM las filas hijas (y nietas) de una fila
@@ -691,7 +732,6 @@ async function toggleChildren(parentId, level, currency) {
         for (const it of items) {
           it.thumb  = details[it.id]?.thumb || '';
           it.active = details[it.id]?.active;
-          it.preview = details[it.id]?.preview;
           // Los anuncios no tienen presupuesto propio: se muestra el diario de su conjunto (null si es CBO o total)
           const minor = details[it.id]?.adsetBudget;
           it.budget = minor ? (NO_OFFSET_CUR.has(currency) ? minor : minor / 100) : null;
