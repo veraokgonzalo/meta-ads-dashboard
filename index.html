@@ -147,7 +147,66 @@
     @media (max-width:680px) {
       .topbar,.page,#auth { padding-left:16px; padding-right:16px; }
       .dash-title { font-size:20px; }
-      .dash-actions, .seg { flex-wrap:wrap; }
+      .dash-actions { flex-wrap:wrap; }
+
+      /* Encabezado y controles más grandes para el dedo */
+      .topbar .sep, .topbar-sub { display:none; }
+      .topbar-title { font-size:15px; }
+      .dash-sub { font-size:14px; }
+      .dash-actions { width:100%; }
+      .seg { display:grid; grid-template-columns:1fr 1fr; width:100%; }
+      .seg-btn { height:38px; font-size:14px; }
+      #refresh-btn { width:100%; height:40px; font-size:14px; }
+      .note p { font-size:13px; }
+      .note code { font-size:12px; }
+
+      /* La tabla pasa a tarjetas: una por cuenta, campaña o anuncio */
+      .table-card { width:auto; box-shadow:none; background:none; }
+      table, tbody { display:block; min-width:0; }
+      thead { display:none; }
+      #tbody tr:not(.expand-row) { display:grid; grid-template-columns:repeat(2,minmax(min-content,1fr)); gap:14px 12px; padding:16px; margin-bottom:12px; border:0; border-radius:14px; box-shadow:var(--s-card); background:var(--white); }
+      #tbody td { display:block; padding:0; text-align:left; background:none; border:0; min-width:0; }
+      #tbody td:empty { display:none; }
+      #tbody td[colspan] { grid-column:1/-1; }
+      #tbody .inner-table tr { background:var(--g100); }
+      #tbody tr[data-parent] td[colspan], .inner-table td[colspan] { padding:0 !important; }
+      #tbody .sk { display:block; margin-left:0 !important; }
+      .expand-row.open { display:block; margin-left:12px; }
+
+      .acct-name { font-size:17px; overflow-wrap:anywhere; }
+      .acct-row:not(.noact-group) .acct-id { display:none; }
+      .noact-group .acct-id { font-size:13px; }
+      #tbody > tr > td:first-child, .inner-table td:first-child { grid-column:1/-1; }
+      .camp-count { font-size:14px; }
+      .camp-count::before { content:"Activas: "; font-family:'Geist',sans-serif; font-size:13px; font-weight:400; color:var(--g500); }
+      .camp-none, .acct-status { font-size:13px; }
+      /* Nombre a la izquierda y campañas activas a la derecha, en la misma fila */
+      #tbody > .acct-row:not(.noact-group) > td:first-child { grid-row:1; padding-right:116px; }
+      #tbody > .acct-row > td:nth-child(2) { grid-row:1; grid-column:1/-1; justify-self:end; max-width:108px; }
+      #tbody > tr:not(.acct-row) > td:nth-child(2) { display:none; }
+      .no-act-item > td:nth-child(3) { font-size:14px !important; }
+      .camp-name-cell { padding-left:0 !important; }
+      .camp-name-cell > div > div:first-child { font-size:15px !important; overflow-wrap:anywhere; }
+      .camp-dash { display:none; }
+      .ent-sub { font-size:13px; }
+      .ad-thumb { width:44px; height:44px; }
+
+      .mc::before { display:block; font-size:13px; color:var(--g500); margin-bottom:2px; }
+      .mc:nth-child(3)::before { content:"Gastado"; }
+      .mc:nth-child(4)::before { content:"Presupuesto diario"; }
+      .mc:nth-child(5)::before { content:"Conversaciones"; }
+      .mc:nth-child(6)::before { content:"Costo por mensaje"; }
+      .mc:nth-child(7)::before { content:"Clics"; }
+      .mc:nth-child(8)::before { content:"CTR"; }
+      .mc:nth-child(3) { order:1; }
+      .mc:nth-child(6) { order:2; }
+      .mc:nth-child(4) { order:3; }
+      .mc:nth-child(5) { order:4; }
+      .mc:nth-child(7) { order:5; }
+      .mc:nth-child(8) { order:6; }
+      .mv, .na { font-size:20px; text-align:left; word-spacing:-5px; }
+      .mc:nth-child(3) .mv, .mc:nth-child(6) .mv { font-size:24px; font-weight:600; letter-spacing:-1.2px; }
+      .md { font-size:13px; }
     }
     @media (prefers-reduced-motion:reduce) { *,.spin { animation:none !important; transition:none !important; } }
   </style>
